@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --noir:#0b0b0b;
+  --noir-2:#141414;
+  --gris-fonce:#3a3a3a;
+  --gris-doux:#6e6e6e;
+  --gris:#8a8a8a;
+  --gris-clair:#e8e8e8;
+  --ligne:#e4e4e4;
+  --gris-bg:#f5f5f5;
+  --blanc:#ffffff;
+  --surface:#ffffff;
+  --ink:#111111;
+  --font-display:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+}
+*{border-radius:0 !important;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:400;color:var(--ink);background:var(--blanc);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+::selection{background:#111;color:#fff;}
+.font-display{font-family:var(--font-display);}
+.tabular{font-variant-numeric:tabular-nums;}
+
+/* ---------- Focus visibles élégants ---------- */
+:focus-visible{outline:2px solid #111;outline-offset:3px;}
+header :focus-visible,footer :focus-visible{outline-color:#fff;}
+
+/* ---------- SLOWMOTION ---------- */
+@keyframes slowZoom{
+  0%{transform:scale(1) translate(0,0);}
+  50%{transform:scale(1.16) translate(-1.5%,1.5%);}
+  100%{transform:scale(1.07) translate(1.5%,-1%);}
+}
+@keyframes slowPan{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+@keyframes breathe{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.03);}
+}
+@keyframes fadeSoft{
+  0%{opacity:0;transform:translateY(28px);}
+  100%{opacity:1;transform:translateY(0);}
+}
+@keyframes wordFade{
+  0%,100%{opacity:.3;}
+  50%{opacity:1;}
+}
+.hero-slow{animation:slowZoom 30s ease-in-out infinite alternate;will-change:transform;}
+.marquee-track{animation:slowPan 70s linear infinite;will-change:transform;}
+.marquee-track:hover{animation-play-state:paused;}
+.breathe{animation:breathe 10s ease-in-out infinite;}
+.fade-soft{animation:fadeSoft 1.6s cubic-bezier(.22,.8,.32,1) both;}
+.fade-soft-2{animation:fadeSoft 1.6s cubic-bezier(.22,.8,.32,1) .3s both;}
+.fade-soft-3{animation:fadeSoft 1.6s cubic-bezier(.22,.8,.32,1) .6s both;}
+.word-fade{animation:wordFade 7s ease-in-out infinite;}
+/* slider hero : fondu très lent + barre de progression de la slide */
+.slide-fade{transition:opacity 2.4s cubic-bezier(.22,.8,.32,1);}
+@keyframes slideProgress{0%{transform:scaleX(0);}100%{transform:scaleX(1);}}
+.slide-progress{transform-origin:left;animation:slideProgress 5.5s linear both;}
+@keyframes shakeSoft{
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-6px);}
+  40%{transform:translateX(6px);}
+  60%{transform:translateX(-4px);}
+  80%{transform:translateX(4px);}
+}
+.shake-soft{animation:shakeSoft .5s ease;}
+
+/* reveal au scroll, très lent */
+.reveal{opacity:0;transform:translateY(38px);transition:opacity 1.5s cubic-bezier(.22,.8,.32,1),transform 1.5s cubic-bezier(.22,.8,.32,1);}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
+
+.slow{transition:all 1s cubic-bezier(.22,.8,.32,1);}
+.slow-img{transition:transform 1.4s cubic-bezier(.22,.8,.32,1),opacity 1.4s ease;}
+.group:hover .slow-img{transform:scale(1.07) translateY(-4px);}
+
+/* carte produit : élévation douce au survol */
+.card-lift{transition:transform 1s cubic-bezier(.22,.8,.32,1),box-shadow 1s cubic-bezier(.22,.8,.32,1),border-color 1s cubic-bezier(.22,.8,.32,1);}
+.card-lift:hover{transform:translateY(-6px);box-shadow:0 34px 60px -32px rgba(0,0,0,0.28);}
+
+/* header qui se resserre lentement au scroll */
+.site-header{transition:box-shadow 1s ease,background-color 1s ease;}
+.site-header .header-inner{transition:height 1s cubic-bezier(.22,.8,.32,1);}
+.site-header.is-scrolled{box-shadow:0 1px 0 rgba(255,255,255,0.16),0 22px 44px -32px rgba(0,0,0,0.9);}
+
+input,select,textarea{outline:none;}
+input:focus,select:focus,textarea:focus{border-color:#111 !important;box-shadow:0 0 0 1px #111;}
+@media (prefers-reduced-motion: reduce){
+  .hero-slow,.marquee-track,.breathe{animation-duration:80s;}
+  .reveal{transition-duration:.01s;}
+}
