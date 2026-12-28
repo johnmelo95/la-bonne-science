@@ -94,3 +94,18 @@ input:focus,select:focus,textarea:focus{border-color:#111 !important;box-shadow:
   .hero-slow,.marquee-track,.breathe{animation-duration:80s;}
   .reveal{transition-duration:.01s;}
 }
+/* Barre du bas remontée, bande noire sous le badge Netlify */
+.fixed.bottom-0 {
+  bottom: 54px !important;
+}
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  background: #000000;
+  z-index: 40;
+  pointer-events: none;
+}
