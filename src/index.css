@@ -109,3 +109,7 @@ body::after {
   z-index: 40;
   pointer-events: none;
 }
+/* Supprime le bouton WhatsApp flottant */
+a[href*="wa.me"].fixed {
+  display: none !important;
+}
